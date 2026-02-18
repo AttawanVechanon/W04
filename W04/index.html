@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>W04</title>
+</head>
+ <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+        form {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        input[type="text"],
+        input[type="password"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 10px;
+            margin: 5px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+            font-size: 16px;
+        }
+        select {
+            width: 100%;
+            padding: 10px;
+            margin: 5px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+            font-size: 16px;
+            background-color: #fff;
+            appearance: none;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+        }
+        textarea {
+            resize: vertical;
+        }
+        input[type="submit"],
+        input[type="reset"],
+        input[type="checkbox"] {
+            background-color: #007bff;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            padding: 10px 20px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        input[type="submit"]:hover,
+        input[type="reset"]:hover,
+        input[type="checkbox"]:hover {
+            background-color: #0056b3;
+        }
+        .error-message {
+            color: red;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+    <h1>แบบฟอร์มสมัครเข้าชมรม BG เกมกระดาน</h1>
+    <form name="RegForm" onsubmit="return validateForm()" onreset="resetErrors()">
+        <p>
+            <label for="name">Name:</label>
+            <input type="text" id="name" name="Name" placeholder="Enter your full name" />
+            <span id="name-error" class="error-message"></span>
+        </p>
+        <p>
+            <label for="Phone">Phone:</label>
+            <input type="text" id="Phone" name="Phone" placeholder="Enter your Phone" />
+            <span id="Phone-error" class="error-message"></span>
+        </p>
+        <p>
+            <label for="email">E-mail:</label>
+            <input type="text" id="email" name="EMail" placeholder="Enter your email" />
+            <span id="email-error" class="error-message"></span>
+        </p>
+        <p>
+            <label for="Favorite">Favorite:</label>
+            <input type="text" id="Favorite" name="Favorite" placeholder="Favorite" />
+            <span id="Favorite-error" class="error-message"></span>
+        </p>
+        <p>
+            <label for="subject">Your favorite type:</label>
+            <select id="subject" name="Subject">
+                <option value="">Your type</option>
+                <option value="CardGame">CardGame</option>
+                <option value="PartyGame">PartyGame</option>
+                <option value="Tabletop">Tabletop</option>
+                <option value="Disc placement game">Disc placement game</option>
+            </select>
+            <span id="subject-error" class="error-message"></span>
+        </p>
+        <p>
+            <label for="comment">Why do you like it?:</label>
+            <textarea id="comment" name="Comment"></textarea>
+        </p>
+        <p>
+            <input type="checkbox" id="agree" name="Agree" />
+            <label for="agree">I agree to the above information</label>
+            <span id="agree-error" class="error-message"></span>
+        </p>
+        <p>
+            <input type="submit" value="Send" name="Submit" />
+            <input type="reset" value="Reset" name="Reset" />
+        </p>
+    </form>
+    <script>
+    function validateForm() {
+        let valid = true;
+        resetErrors();
+
+        const name = document.getElementById("name").value.trim();
+        const nameRegex = /^[A-Za-zก-๙\s]{2,}$/;
+        if (!nameRegex.test(name)) {
+            document.getElementById("name-error").innerText = "กรุณากรอกชื่อที่ถูกต้อง";
+            valid = false;
+        }
+
+        const phone = document.getElementById("Phone").value.trim();
+        const phoneRegex = /^[0-9]{10}$/;
+        if (!phoneRegex.test(phone)) {
+            document.getElementById("Phone-error").innerText = "กรุณากรอกเบอร์โทร 10 หลัก";
+            valid = false;
+        }
+
+        const email = document.getElementById("email").value.trim();
+        const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-z]{2,}$/;
+        if (!emailRegex.test(email)) {
+            document.getElementById("email-error").innerText = "กรุณากรอกอีเมลที่ถูกต้อง";
+            valid = false;
+        }
+
+        const favorite = document.getElementById("Favorite").value.trim();
+        const favoriteRegex = /^[A-Za-zก-๙0-9\s]+$/;
+        if (!favoriteRegex.test(favorite)) {
+            document.getElementById("Favorite-error").innerText = "กรุณากรอกเกมที่ชอบ";
+             valid = false;
+        }
+
+        const subject = document.getElementById("subject").value;
+        if (subject === "") {
+            document.getElementById("subject-error").innerText = "กรุณาเลือกประเภทเกมที่ชอบ";
+            valid = false;
+        }
+
+        const agree = document.getElementById("agree").checked;
+        if (!agree) {
+            document.getElementById("agree-error").innerText = "กรุณาติ๊กยอมรับข้อมูล";
+            valid = false;
+        }
+
+        return valid;
+    }
+
+    function resetErrors() {
+        const errors = document.getElementsByClassName("error-message");
+        for (let i = 0; i < errors.length; i++) {
+        errors[i].innerText = "";
+        }
+    }
+</script>
+</body>
+</html>
